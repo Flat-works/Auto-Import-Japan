@@ -1,0 +1,87 @@
+import { motion } from "framer-motion";
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Car, Ship, FileCheck, Gavel } from "lucide-react";
+
+export default function JapanAutoImport() {
+  return (
+    <div className="min-h-screen bg-zinc-950 text-white">
+      {/* HERO */}
+      <section className="h-screen flex flex-col justify-center items-center text-center px-6">
+        <motion.h1
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          className="text-5xl md:text-6xl font-bold"
+        >
+          Japan Auto Import
+        </motion.h1>
+        <p className="mt-6 text-zinc-300 max-w-xl">
+          Dein Partner f&uuml;r exklusive Fahrzeuge aus Japan – von der Auktion bis zur Zulassung.
+        </p>
+        <div className="mt-8 flex gap-4">
+          <a href="#services"><Button size="lg">Leistungen</Button></a>
+          <a href="#cars"><Button variant="outline" size="lg">Fahrzeuge</Button></a>
+        </div>
+      </section>
+
+      {/* SERVICES */}
+      <section id="services" className="py-24 px-6 bg-zinc-900">
+        <h2 className="text-4xl font-bold text-center mb-16">Unsere Leistungen</h2>
+        <div className="grid md:grid-cols-4 gap-6 max-w-6xl mx-auto">
+          <Service icon={<Gavel />} title="Japan Auktionen" text="Direkter Zugang zu japanischen Autoauktionen mit Transparenz." />
+          <Service icon={<Ship />} title="Import & Logistik" text="Transport, Verzollung und Einfuhr aus einer Hand." />
+          <Service icon={<Car />} title="Verf&uuml;gbare Fahrzeuge" text="Bereits importierte Fahrzeuge sofort verf&uuml;gbar." />
+          <Service icon={<FileCheck />} title="T&Uuml;V & Gutachten" text="&sect;21 Abnahme, Eintragung und Vollgutachten." />
+        </div>
+        <div className="text-center mt-12">
+          <a href="#top"><Button variant="ghost">Zur&uuml;ck zur Startseite ?</Button></a>
+        </div>
+      </section>
+
+      {/* CARS */}
+      <section id="cars" className="py-24 px-6">
+        <h2 className="text-4xl font-bold text-center mb-16">Fahrzeuge</h2>
+        <div className="grid md:grid-cols-3 gap-6 max-w-6xl mx-auto">
+          <CarCard name="Nissan Skyline R34" />
+          <CarCard name="Toyota Supra MK4" />
+          <CarCard name="Suzuki Jimny" />
+        </div>
+        <div className="text-center mt-12">
+          <a href="#top"><Button variant="ghost">Zur&uuml;ck zur Startseite ?</Button></a>
+        </div>
+      </section>
+
+      {/* FOOTER */}
+      <footer className="py-6 text-center text-zinc-400 bg-zinc-900">
+        &copy; 2025 Japan Auto Import
+      </footer>
+    </div>
+  );
+}
+
+function Service({ icon, title, text }) {
+  return (
+    <motion.div whileHover={{ scale: 1.05 }}>
+      <Card className="bg-zinc-800 border-none rounded-2xl">
+        <CardContent className="p-6 text-center">
+          <div className="flex justify-center mb-4 text-orange-500">{icon}</div>
+          <h3 className="text-xl font-semibold mb-2">{title}</h3>
+          <p className="text-zinc-300 text-sm">{text}</p>
+        </CardContent>
+      </Card>
+    </motion.div>
+  );
+}
+
+function CarCard({ name }) {
+  return (
+    <Card className="bg-zinc-800 border-none rounded-2xl">
+      <CardContent className="p-6">
+        <div className="h-40 bg-zinc-700 rounded-xl mb-4" />
+        <h3 className="text-lg font-semibold">{name}</h3>
+        <p className="text-zinc-400 text-sm">Preis auf Anfrage</p>
+      </CardContent>
+    </Card>
+  );
+}
